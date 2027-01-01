@@ -128,6 +128,10 @@ function splitPaths(value: string): string[] {
 }
 
 function nextCommandFrom(handoff: string): string | null {
-  const match = /\bRun\s+(pipeline-[\w-]+)/i.exec(handoff);
+  const firstLine = handoff.split(/\r?\n/).find((line) => line.trim().length > 0);
+  if (firstLine === undefined) {
+    return null;
+  }
+  const match = /^[ \t]*Run[ \t]+(pipeline-[\w-]+)/i.exec(firstLine);
   return match?.[1] ?? null;
 }
