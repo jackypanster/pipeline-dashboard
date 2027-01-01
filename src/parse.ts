@@ -35,7 +35,7 @@ export function parsePipeline(pipelineDir: string): StateModel {
 
   let current: CurrentJson;
   try {
-    current = JSON.parse(readFileSync(currentPath, "utf8")) as CurrentJson;
+    current = (JSON.parse(readFileSync(currentPath, "utf8")) as CurrentJson | null) ?? {};
   } catch (error) {
     return emptyState([
       `no active feature: malformed current.json (${messageFrom(error)})`,
