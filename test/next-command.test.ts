@@ -307,4 +307,3 @@ describe("compiled CLI dist/cli.js — read-only end-to-end board generation (T1
     expect(snapshotTree(pipelineDir)).toEqual(before);
   });
 });
-
