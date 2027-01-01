@@ -125,8 +125,9 @@ function findIntegrationReports(featureDir: string): string[] {
     return [];
   }
 
-  return readdirSync(reviewsDir)
-    .filter((fileName) => /^integration-.*\.md$/i.test(fileName))
+  return readdirSync(reviewsDir, { withFileTypes: true })
+    .filter((entry) => entry.isFile() && /^integration-[0-9]+\.md$/i.test(entry.name))
+    .map((entry) => entry.name)
     .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }))
     .map((fileName) => join("reviews", fileName));
 }
